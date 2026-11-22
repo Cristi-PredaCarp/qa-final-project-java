@@ -20,7 +20,7 @@ jobs:
         env:
           HAPIFYME_EMAIL: ${{ secrets.HAPIFYME_EMAIL }}
           HAPIFYME_PASSWORD: ${{ secrets.HAPIFYME_PASSWORD }}
-        run: mvn -B -ntp test -Dselenide.headless=truegit add .github/workflows/ci.yml
+        run: mvn -B -ntp test -Dselenide.headless=true
 
   build-and-push:
     needs: test

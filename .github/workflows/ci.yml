@@ -17,7 +17,10 @@ jobs:
           java-version: '17'
           cache: maven
       - name: Run Maven tests
-        run: mvn -B -ntp test
+        env:
+          HAPIFYME_EMAIL: ${{ secrets.HAPIFYME_EMAIL }}
+          HAPIFYME_PASSWORD: ${{ secrets.HAPIFYME_PASSWORD }}
+        run: mvn -B -ntp test -Dselenide.headless=truegit add .github/workflows/ci.yml
 
   build-and-push:
     needs: test
